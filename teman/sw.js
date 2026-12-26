@@ -1,5 +1,5 @@
 // Lolos Bareng: halaman tetap terbuka tanpa internet. Server (script.google.com) tidak pernah disimpan di sini.
-const V='lolos-teman-3',ISI=['./','ikon.svg','ikon-192.png','manifest.json'];
+const V='lolos-teman-4',ISI=['./','ikon.svg','ikon-192.png','manifest.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(ISI)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lolos-teman-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url),font=/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
